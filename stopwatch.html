@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra-Tech Stopwatch with Milliseconds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            text-align: center;
+            align-items: center;
+        }
+
+        .stopwatch-container {
+            text-align: center;
+        }
+
+        .stopwatch-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #90EE90;
+            background-color: #222;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            width: 500px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+            border: 3px solid #00ff00;
+        }
+
+        .stopwatch-display-w {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1ce61c;
+            background-color: #222;
+            padding: 10px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            width: 1350px;
+            box-shadow: 0 0 15px #ff00b3;
+        }
+
+        .buttons button {
+            font-size: 1.2rem;
+            padding: 10px 20px;
+            background-color: #444;
+            border: none;
+            border-radius: 10px;
+            margin: 10px;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .buttons button:hover {
+            background-color: #00ff00;
+        }
+
+        .marked-times {
+            margin-top: 30px;
+        }
+
+        #markedList {
+            list-style: none;
+            padding: 0;
+        }
+
+        #markedList li {
+            font-size: 1.2rem;
+            color: red;
+            margin: 5px 0;
+        }
+
+        .no-hover:hover {
+            background-color: #666 !important;
+        }
+
+    </style>
+</head>
+<body>
+    <h1 style="font-family: 'opensans', sans-serif; font-size: 3.1em; color: #00BFFF; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);"><b>DIGITAL STOPWATCH</b></h1></header><br><br><br><br><br><br>
+    <div class="stopwatch-container">
+        <div class="stopwatch-display">
+            <span id="time">0:00:00.000</span>
+        </div>
+
+        <div class="buttons">
+            <button id="startStop" onclick="toggleStartStop()">START</button>
+            <button id="markButton" onclick="markTime()" class="disabled no-hover" disabled>MARK</button>
+        </div>
+
+        <div class="marked-times">
+            <ul id="markedList">
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let startTime, updatedTime, difference, tInterval;
+        let running = false;
+        let milliseconds = 0, seconds = 0, minutes = 0, hours = 0;
+        let markedTimes = [];
+
+        function updateDisplay() {
+            let display = document.getElementById("time");
+
+            let formattedHours = hours < 10 ? '0' + hours : hours;
+            let formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
+            let formattedSeconds = seconds < 10 ? '0' + seconds : seconds;
+            let formattedMilliseconds = milliseconds < 10 ? '00' + milliseconds : (milliseconds < 100 ? '0' + milliseconds : milliseconds);
+
+            display.textContent = `${formattedHours}:${formattedMinutes}:${formattedSeconds}.${formattedMilliseconds}`;
+        }
+
+        function toggleStartStop() {
+            let startStopButton = document.getElementById("startStop");
+            let markButton = document.getElementById("markButton");
+
+            if (running) {
+                clearInterval(tInterval);
+                startStopButton.textContent = "START";
+                markButton.disabled = true;
+                markButton.classList.add('disabled', 'no-hover');
+            } else {
+                clearInterval(tInterval);
+                markedTimes = [];
+                document.getElementById("markedList").innerHTML = "";
+
+                startTime = new Date().getTime();
+                tInterval = setInterval(update, 1);
+                startStopButton.textContent = "STOP";
+                markButton.disabled = false;
+                markButton.classList.remove('disabled', 'no-hover');
+            }
+
+            running = !running;
+        }
+
+        function update() {
+            updatedTime = new Date().getTime();
+            difference = updatedTime - startTime;
+
+            milliseconds = Math.floor((difference % 1000) / 1);
+            seconds = Math.floor((difference / 1000) % 60);
+            minutes = Math.floor((difference / (1000 * 60)) % 60);
+            hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+
+            updateDisplay();
+        }
+
+        function markTime() {
+            let currentTime = document.getElementById("time").textContent;
+            markedTimes.push(currentTime);
+
+            let markedList = document.getElementById("markedList");
+            let listItem = document.createElement("li");
+            listItem.textContent = `${currentTime}`;
+            markedList.appendChild(listItem);
+        }
+    </script>
+    <br><br><br>
+    <footer>
+        <p class="stopwatch-display-w">&copy; 2025: Ayaan Khan
+        </p>
+    </footer>
+</body>
+<!-- Made by Ayaan Khan on 27th DECEMBER, 2025. Subjected to Copyright -->
+</html>
